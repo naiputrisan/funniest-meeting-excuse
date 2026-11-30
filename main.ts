@@ -7,5 +7,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const EXCUSE =
   "Sorry, I can't make it — I'm stuck in an elevator with the only other person who didn't want to be in this meeting either.";
 
+// The gate accepts 1–140 characters; fail loudly instead of shipping
+// an entry the scorer would refuse.
+if (EXCUSE.length < 1 || EXCUSE.length > 140 || EXCUSE.trim().length === 0) {
+  throw new Error(`excuse is ${EXCUSE.length} chars, outside the 1–140 gate`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", EXCUSE + "\n", "utf8");
